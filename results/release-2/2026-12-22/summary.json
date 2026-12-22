@@ -1,0 +1,155 @@
+{
+ "release": 2,
+ "published": "2026-12-22",
+ "what": "MCP Reliability Index, Release 2: each read-only tool checked against its own description (METHOD.md). Written by Suncly's index_publish from the batches' results and the people's checks; no fail is counted that a person did not confirm.",
+ "batches": [
+  {
+   "date": "2026-12-21",
+   "operator": "Kristjan Hertsmann",
+   "servers": 30,
+   "method": {
+    "runs_per_call": 3,
+    "calls_per_tool": 1,
+    "judge_votes_per_run": 3,
+    "calls_at_a_time": 1,
+    "call_interval_s": 2.0,
+    "judge_model": "claude-opus-5-5",
+    "judge_rubric_version": "3",
+    "suncly": "0.2.25"
+   }
+  },
+  {
+   "date": "2026-12-22",
+   "operator": "Kristjan Hertsmann",
+   "servers": 4,
+   "method": {
+    "runs_per_call": 3,
+    "calls_per_tool": 1,
+    "judge_votes_per_run": 3,
+    "calls_at_a_time": 1,
+    "call_interval_s": 2.0,
+    "judge_model": "claude-opus-5-5",
+    "judge_rubric_version": "3",
+    "suncly": "0.2.25"
+   }
+  }
+ ],
+ "vote_rule": "a run's verdict needs all 3 votes to agree; a split vote, or a vote that says the answer cannot show it either way (rubric 3), is inconclusive",
+ "tool_verdict_rule": "pass: at least 2 of 3 runs match, each decided by the judge model; fail: at least 2 of 3 runs contradict the description and a person confirmed it; anything else is inconclusive",
+ "servers": {
+  "with_verdicts": 33,
+  "tested": 32,
+  "incomplete": 1,
+  "refused": 0,
+  "not_run": 1,
+  "left_out_before_the_run": 0,
+  "excluded_owner_asked_us_to_stop": 0
+ },
+ "excluded_conflict_of_interest": 0,
+ "tools": {
+  "listed": 197,
+  "pass": 101,
+  "fail": 9,
+  "inconclusive": 38,
+  "listed_not_tested": 49
+ },
+ "failure_types": {
+  "F1": {
+   "what": "wrong result",
+   "tools": 0
+  },
+  "F2": {
+   "what": "ignored input",
+   "tools": 1
+  },
+  "F3": {
+   "what": "valid input rejected",
+   "tools": 2
+  },
+  "F4": {
+   "what": "output differs from declared schema",
+   "tools": 0
+  },
+  "F5": {
+   "what": "silent failure",
+   "tools": 6
+  }
+ },
+ "m1": {
+  "median": 1.0,
+  "lowest": 0.5,
+  "highest": 1.0,
+  "servers_with_a_value": 31
+ },
+ "m2": {
+  "median": 0.0,
+  "lowest": 0.0,
+  "highest": 0.0,
+  "servers_with_a_value": 32
+ },
+ "m3_tokens": {
+  "status": "not computed",
+  "why": "M3 is counted with tiktoken o200k_base, which this program does not hold; the tool lists in raw/ are what it is counted from"
+ },
+ "m4_share": {
+  "median": 1.0,
+  "lowest": 1.0,
+  "highest": 1.0,
+  "servers_with_a_value": 33
+ },
+ "m5_tools_share": {
+  "median": 0.0,
+  "lowest": 0.0,
+  "highest": 0.0,
+  "servers_with_a_value": 33
+ },
+ "m5_params_share": {
+  "median": 0.0,
+  "lowest": 0.0,
+  "highest": 1.0,
+  "servers_with_a_value": 33
+ },
+ "m4_share_all_tools": 1.0,
+ "m5_tools_share_all_tools": 0.0,
+ "m5_params_share_all_params": 0.1052,
+ "overturned": 10,
+ "recheck": {
+  "rows": 14,
+  "disagreements": 1,
+  "verdicts_changed": 1,
+  "samples": [
+   {
+    "batch_date": "2026-12-21",
+    "percent": 10,
+    "of": 150,
+    "size": 15,
+    "seed": "224fd1c53e49bbe2e58877285d5cb6ef8cad0fb8da69cec7e446308c471327e4",
+    "how": "seed = SHA-256 of the lines 'server<TAB>tool<TAB>verdict' of every verdict, sorted and joined by a line feed; each verdict is ranked by SHA-256(seed + LF + server + LF + tool) as hex; the sample is the lowest ceil(10%) of them"
+   },
+   {
+    "batch_date": "2026-12-22",
+    "percent": 10,
+    "of": 20,
+    "size": 2,
+    "seed": "115b87d0178786c505d9c8d3f261a49ee8078124a20b27f3a764f9536b2b989b",
+    "how": "seed = SHA-256 of the lines 'server<TAB>tool<TAB>verdict' of every verdict, sorted and joined by a line feed; each verdict is ranked by SHA-256(seed + LF + server + LF + tool) as hex; the sample is the lowest ceil(10%) of them"
+   }
+  ],
+  "note": "A sample is drawn over every verdict of its batch. Where a server of the batch is not named here (a conflict of interest, an owner who asked us to stop), its rows are not published and the seed cannot be drawn again from these files."
+ },
+ "preview": {
+  "days": 10,
+  "sent_in_time": 0,
+  "skipped_by_the_owner_s_agreement": 33
+ },
+ "not_published": [
+  "the servers' answers: only a SHA-256 of each",
+  "Suncly's reason for a run's verdict, which can quote an answer",
+  "the people's notes"
+ ],
+ "csv_cells": "every cell is one printable line; a cell that starts with =, +, -, @, a tab or a carriage return has a leading apostrophe, so that a spreadsheet shows it as text; raw/ holds every tool's exact name",
+ "raw": {
+  "holds": "per server, Suncly's stored snapshot of the reading: the protocol version, serverInfo, capabilities and instructions of the server's initialize answer (or its server/discover answer; 'handshake' says which) and the tools of every tools/list page in the order served. It is not the raw answers: other fields of them are not kept.",
+  "servers_without_a_snapshot": []
+ }
+}

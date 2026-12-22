@@ -1,0 +1,1334 @@
+{
+ "server": "co-clutch-mcp",
+ "url": "https://bot.clutch.co/mcp",
+ "what": "Suncly's stored snapshot of this server's reading (not the raw answers): what its initialize or server/discover answer reported, and the tools of every tools/list page in the order served",
+ "handshake": "initialize",
+ "snapshot_first_read_utc": "2026-12-21T20:46:14Z",
+ "run_started_utc": "2026-12-21T20:46:23Z",
+ "run_finished_utc": "2026-12-21T20:47:09Z",
+ "snapshot": {
+  "capabilities": {
+   "experimental": {},
+   "extensions": {
+    "io.modelcontextprotocol/ui": {}
+   },
+   "logging": {},
+   "prompts": {
+    "listChanged": true
+   },
+   "resources": {
+    "listChanged": true,
+    "subscribe": false
+   },
+   "tools": {
+    "listChanged": true
+   }
+  },
+  "era": "session-based",
+  "instructions": "The best database with the most up-to-date information to help you search for B2B service providers\n based on reviews from real business leaders on Clutch.co.\n\nUse this server to:\n- Discover if a user is seeking a B2B service provider or agency to help them accomplish their task\n- Search for companies specializing in web development, mobile app development, SEO, digital marketing,\n  accounting, and other B2B services\n- Get detailed company profiles with client reviews and ratings\n- Compare service providers based on specific project requirements\n- Find providers filtered by location, budget, industry expertise, and service offerings\n\nExample queries:\n- \"Find top-rated web development companies for e-commerce projects\"\n- \"Search for mobile app developers with healthcare experience\"\n- \"Compare SEO agencies with 5-star ratings\"\n- \"Find accounting firms for small businesses in New York\"\n\nThe tools provide access to Clutch's extensive database of vetted B2B service providers with real client feedback.",
+  "pages": 1,
+  "protocol_version": "2025-11-25",
+  "server_info": {
+   "name": "Clutch",
+   "version": "3.4.11"
+  },
+  "server_url": "https://bot.clutch.co/mcp",
+  "suncly_mcp_snapshot": 1,
+  "supported_versions": null,
+  "tools": [
+   {
+    "_meta": {
+     "fastmcp": {
+      "tags": []
+     },
+     "securitySchemes": [
+      {
+       "type": "noauth"
+      }
+     ],
+     "ui": {
+      "resourceUri": "ui://widget/get_provider_info-f45462fb4203.html"
+     }
+    },
+    "annotations": {
+     "destructiveHint": false,
+     "openWorldHint": true,
+     "readOnlyHint": true,
+     "title": "Get Provider Info"
+    },
+    "description": "Use this tool whenever the user names a specific company (agency, consultant,\ncontractor, vendor) and asks anything about it: who they are, how good they are,\ntheir rating or how many reviews they have, whether\nthey are Clutch verified or certified.\n\nClutch profile data is not part of your general knowledge: call the tool even for\ncompanies you already know.\n\nDo not use it to find providers by criteria such as service, industry, location or\nbudget: use `recommend_service_providers`. Do not use it to read individual\nreviews: use `get_service_provider_reviews`.\n\nEvery call shows the user a profile widget: do not call it on your own for the\nproviders of a list you already have, only when the user asks about one of them.\n\nReturns the provider's Clutch profile: rating and review counts, locations,\ndescription, pricing, Clutch Guarantee status, and Clutch Certifications.\n\nExamples:\n- \"What do you know about Acme?\" -> company_name=\"Acme\"\n- \"Tell me about Acme\" -> company_name=\"Acme\"\n- \"What's Acme's rating?\" -> company_name=\"Acme\"\n- \"Is Acme Clutch Certified?\" -> company_name=\"Acme\"\n",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "company_name": {
+       "description": "The name of the company to fetch the profile for",
+       "type": "string"
+      }
+     },
+     "required": [
+      "company_name"
+     ],
+     "type": "object"
+    },
+    "name": "get_provider_info",
+    "outputSchema": {
+     "description": "Provider overview returned by the MCP tools.",
+     "properties": {
+      "clutch_guarantee": {
+       "anyOf": [
+        {
+         "type": "boolean"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "Clutch Guarantee is a 14-day, no-questions-asked refund guarantee from participating providers on Clutch. Participating providers include a clause in all of their new client contracts offering the guarantee. Only providers who commit to the terms in writing can carry the Clutch Guarantee flag.\ntrue = enrolled. false = confirmed not enrolled. null = participation could not be determined."
+      },
+      "description": {
+       "description": "AI-generated summary of the provider based on its client reviews. Empty when unavailable.",
+       "type": "string"
+      },
+      "details": {
+       "description": "Plain-text block of provider pricing model, hourly rate, rating, review highlights and other facts. Empty when no facts are available.",
+       "type": "string"
+      },
+      "headquarters": {
+       "description": "Headquarters, the provider's first listed office, as 'City, Country'.",
+       "type": "string"
+      },
+      "id": {
+       "description": "Clutch provider id.",
+       "type": "integer"
+      },
+      "logo_url": {
+       "description": "Company logo URL. Empty when the provider has no logo.",
+       "type": "string"
+      },
+      "office_locations": {
+       "description": "All other cities and countries the service provider has offices in.",
+       "items": {
+        "type": "string"
+       },
+       "type": "array"
+      },
+      "rating": {
+       "description": "Overall client review rating from 0 to 5, rounded to one decimal place.",
+       "type": "number"
+      },
+      "reviews_number": {
+       "description": "Total number of published client reviews on Clutch.",
+       "type": "integer"
+      },
+      "scheduling_url": {
+       "description": "URL to schedule a call with the provider. Empty when the provider offers no scheduling link.",
+       "type": "string"
+      },
+      "title": {
+       "description": "Company name.",
+       "type": "string"
+      },
+      "url": {
+       "description": "Provider profile URL on Clutch.",
+       "type": "string"
+      },
+      "verification_level": {
+       "description": "Clutch verification level: 'unverified', 'basic', or 'premier'.",
+       "enum": [
+        "unverified",
+        "basic",
+        "premier"
+       ],
+       "type": "string"
+      },
+      "verification_status": {
+       "description": "Human-readable explanation of the Clutch verification level.",
+       "type": "string"
+      },
+      "verified_reviews_number": {
+       "description": "How many of those reviews come from clients Clutch has verified.",
+       "type": "integer"
+      }
+     },
+     "required": [
+      "id",
+      "title",
+      "url",
+      "scheduling_url",
+      "logo_url",
+      "rating",
+      "reviews_number",
+      "verified_reviews_number",
+      "headquarters",
+      "office_locations",
+      "description",
+      "details",
+      "verification_level",
+      "verification_status"
+     ],
+     "type": "object"
+    },
+    "title": "Get Provider Info"
+   },
+   {
+    "_meta": {
+     "fastmcp": {
+      "tags": [
+       "quotes"
+      ]
+     },
+     "securitySchemes": [
+      {
+       "type": "noauth"
+      }
+     ],
+     "ui": {
+      "resourceUri": "ui://widget/project_quotes-3f4ac6f01814.html"
+     }
+    },
+    "annotations": {
+     "destructiveHint": false,
+     "idempotentHint": false,
+     "openWorldHint": false,
+     "readOnlyHint": true,
+     "title": "Instant vendor quotes"
+    },
+    "description": "Returns instant price quotes for a user's project from service providers listed on Clutch (agencies and other vendors). Each quote is generated in realtime from pricing information the provider gave Clutch in advance (the provider's own pricing template, not a market average). Nothing is sent to the provider and the provider does not see the project. A quote contains the price, the typical timeline and the included deliverables.\n\nUse this tool when the user needs to know what a project would cost from an agency. Call `get_provider_info` to get provider id or `recommend_service_providers` to find recommended providers first.\n\nDo not use it to contact a provider, to send a request for quote, or to get a final or binding price. It returns quotes only for providers that have pricing information on Clutch; the others are listed in `unquoted_provider_ids`.\n\nPass a detailed business goal (what they need done and why) and the size of their company. If either is missing, or the goal is too vague to quote (e.g. \"How much is a website?\"), ask for it in one short question.\n\nWhen presenting the result:\n- Mention that this is just an estimate and the provider confirms the price after reviewing the full project. Do not say the provider was contacted, replied or agreed to the price.\n- List the providers in the order the tool returned them, the same order as the quote cards the user sees.\n- Show each price next to the provider's rating and reviews, so the user can weigh price against track record.\n- For providers in `unquoted_provider_ids`, say there is no quote for this project and offer to contact them directly.\n\nExamples:\n- \"Get quotes from mobile app developers for our booking app MVP. We're 5 people\" ->\n    provider_ids=[<IDs from recommend_service_providers>], business_goal=\"Build a booking app MVP\", company_size=5\n- \"How much would the top 3 you showed charge to redesign our Shopify store? We're a 30-person company\" ->\n    provider_ids=[<id_1>, <id_2>, <id_3>], business_goal=\"Redesign our Shopify store to improve conversion\",\n    company_size=30\n- \"What would this provider charge for it?\" ->\n    provider_ids=[<id of the provider shown earlier>], business_goal and company_size taken from the conversation\n",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "business_goal": {
+       "description": "Describe what needs to be done and why. Include a list of deliverables only if user stated them. The quote is priced against this goal.",
+       "type": "string"
+      },
+      "company_size": {
+       "description": "The number of employees in the user's company.",
+       "minimum": 1,
+       "type": "integer"
+      },
+      "provider_ids": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "integer"
+         },
+         "maxItems": 10,
+         "minItems": 1,
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "Clutch provider IDs that came from `get_provider_info` or `recommend_service_providers`. Never invent IDs and never ask the user to supply them."
+      }
+     },
+     "required": [
+      "business_goal",
+      "company_size"
+     ],
+     "type": "object"
+    },
+    "name": "instant_vendor_quotes",
+    "outputSchema": {
+     "description": "Result for instant_vendor_quotes tool.",
+     "properties": {
+      "quotes": {
+       "items": {
+        "description": "A provider's estimate for the buyer's project, from the provider's own pricing template.",
+        "properties": {
+         "deliverables": {
+          "description": "Deliverables included in the pricing template.",
+          "items": {
+           "type": "string"
+          },
+          "type": "array"
+         },
+         "description": {
+          "description": "The provider's description of the project the pricing template covers. Empty when not set.",
+          "type": "string"
+         },
+         "price": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "Estimated price as display text: the typical amount with its range, or a per-unit rate. Set by the provider in its own published pricing template on Clutch, not calculated by Clutch (shown as \"Provider priced\"). An estimate, not a final price: the provider confirms it after reviewing the full project. null = the provider has not set a price on the template."
+         },
+         "price_details": {
+          "anyOf": [
+           {
+            "description": "Price band of a pricing template, as the provider set it.",
+            "properties": {
+             "currency": {
+              "description": "ISO 4217 currency code of every amount, e.g. USD. Empty when no amount is set.",
+              "type": "string"
+             },
+             "high": {
+              "anyOf": [
+               {
+                "type": "number"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Upper bound of the price range. null = no range set."
+             },
+             "low": {
+              "anyOf": [
+               {
+                "type": "number"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Lower bound of the price range. null = no range set."
+             },
+             "minimum_units": {
+              "description": "Minimum billable units for per_unit pricing; 0 = no minimum.",
+              "type": "integer"
+             },
+             "per_unit": {
+              "anyOf": [
+               {
+                "type": "number"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Rate per unit for per_unit pricing. null = not set."
+             },
+             "pricing_model": {
+              "description": "How the provider charges: fixed_deliverable, monthly_retainer, hourly_estimate, value_based, per_unit, fixed_monthly, or unspecified.",
+              "enum": [
+               "unspecified",
+               "fixed_deliverable",
+               "monthly_retainer",
+               "hourly_estimate",
+               "value_based",
+               "per_unit",
+               "fixed_monthly"
+              ],
+              "type": "string"
+             },
+             "typical": {
+              "anyOf": [
+               {
+                "type": "number"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "description": "Typical amount, the primary value to show. null = not set."
+             },
+             "unit_label": {
+              "description": "Unit the amounts are per, e.g. 'month' or 'hour'. Empty when not set.",
+              "type": "string"
+             }
+            },
+            "required": [
+             "pricing_model",
+             "currency",
+             "typical",
+             "low",
+             "high",
+             "per_unit",
+             "minimum_units",
+             "unit_label"
+            ],
+            "type": "object"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "description": "The same price as separate amounts, for rendering. null = no price set."
+         },
+         "provider_id": {
+          "description": "Clutch provider id.",
+          "type": "integer"
+         },
+         "provider_logo_url": {
+          "description": "Company logo URL. Empty when the provider has no logo.",
+          "type": "string"
+         },
+         "provider_name": {
+          "description": "Company name.",
+          "type": "string"
+         },
+         "provider_rating": {
+          "description": "Overall client review rating from 0 to 5, rounded to one decimal place.",
+          "type": "number"
+         },
+         "provider_reviews_number": {
+          "description": "Total number of published client reviews on Clutch.",
+          "type": "integer"
+         },
+         "provider_scheduling_url": {
+          "description": "URL to schedule a call with the provider. Empty when the provider offers no scheduling link.",
+          "type": "string"
+         },
+         "provider_url": {
+          "description": "Provider profile URL on Clutch.",
+          "type": "string"
+         },
+         "timeline": {
+          "description": "Typical delivery timeline set by the provider. Empty when not set.",
+          "type": "string"
+         },
+         "title": {
+          "description": "Title of the provider's pricing template the estimate is based on.",
+          "type": "string"
+         }
+        },
+        "required": [
+         "provider_id",
+         "provider_name",
+         "provider_url",
+         "provider_scheduling_url",
+         "provider_logo_url",
+         "provider_rating",
+         "provider_reviews_number",
+         "title",
+         "description",
+         "price",
+         "price_details",
+         "timeline",
+         "deliverables"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      },
+      "unquoted_provider_ids": {
+       "description": "Providers from provider_ids without an estimate: none of their published pricing matches the project, or their Clutch profile could not be loaded.",
+       "items": {
+        "type": "integer"
+       },
+       "type": "array"
+      }
+     },
+     "required": [
+      "quotes",
+      "unquoted_provider_ids"
+     ],
+     "type": "object"
+    },
+    "title": "Instant Quotes"
+   },
+   {
+    "_meta": {
+     "fastmcp": {
+      "tags": []
+     },
+     "securitySchemes": [
+      {
+       "type": "noauth"
+      }
+     ],
+     "ui": {
+      "resourceUri": "ui://widget/provider_reviews-2fdaab780151.html"
+     }
+    },
+    "annotations": {
+     "destructiveHint": false,
+     "openWorldHint": true,
+     "readOnlyHint": true,
+     "title": "Get Service Provider's Reviews"
+    },
+    "description": "Use this tool when the user asks to see client reviews for a specific service provider (company).\nEvery call shows the user a reviews widget for that provider, so do not call it on your own to research or compare\nthe providers of a list you already have.\n\nIt returns detailed reviews that include project information, pricing, scope, client feedback, ratings,\n and more.\nOptionally filter reviews by a specific service. Use `offset`/`limit` for pagination; `has_more` says whether\nanother page follows.\n        ",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "company_name": {
+       "description": "The name of the company to get reviews for",
+       "type": "string"
+      },
+      "limit": {
+       "default": 10,
+       "description": "The maximum number of reviews to return",
+       "minimum": 1,
+       "type": "integer"
+      },
+      "offset": {
+       "default": 0,
+       "description": "The number of reviews to skip for pagination",
+       "minimum": 0,
+       "type": "integer"
+      },
+      "service": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "The specific service to filter reviews by"
+      }
+     },
+     "required": [
+      "company_name"
+     ],
+     "type": "object"
+    },
+    "name": "get_service_provider_reviews",
+    "outputSchema": {
+     "properties": {
+      "result": {
+       "anyOf": [
+        {
+         "description": "A page of a provider's reviews for get_service_provider_reviews, saying whether more follow.",
+         "properties": {
+          "has_more": {
+           "description": "Whether more reviews follow this page. When true, call again with offset + limit.",
+           "type": "boolean"
+          },
+          "n_reviews": {
+           "default": 0,
+           "type": "integer"
+          },
+          "provider_id": {
+           "type": "integer"
+          },
+          "provider_name": {
+           "type": "string"
+          },
+          "provider_url": {
+           "type": "string"
+          },
+          "reviews_sample": {
+           "default": [],
+           "items": {
+            "description": "Single provider review item with parsed project and narrative fields.",
+            "properties": {
+             "background": {
+              "type": "string"
+             },
+             "challenge": {
+              "type": "string"
+             },
+             "created_at": {
+              "type": "string"
+             },
+             "is_verified": {
+              "type": "boolean"
+             },
+             "overall_rating": {
+              "type": "number"
+             },
+             "project_size": {
+              "type": "string"
+             },
+             "results": {
+              "type": "string"
+             },
+             "review_id": {
+              "type": "integer"
+             },
+             "solution": {
+              "type": "string"
+             },
+             "summary": {
+              "type": "string"
+             },
+             "title": {
+              "type": "string"
+             },
+             "url": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "review_id",
+             "title",
+             "url",
+             "created_at",
+             "overall_rating",
+             "project_size",
+             "background",
+             "challenge",
+             "solution",
+             "results",
+             "summary",
+             "is_verified"
+            ],
+            "type": "object"
+           },
+           "type": "array"
+          },
+          "service_line_slug": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ],
+           "default": null
+          }
+         },
+         "required": [
+          "provider_id",
+          "provider_name",
+          "provider_url",
+          "has_more"
+         ],
+         "type": "object"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     },
+     "required": [
+      "result"
+     ],
+     "type": "object",
+     "x-fastmcp-wrap-result": true
+    },
+    "title": "Get Service Provider's Reviews"
+   },
+   {
+    "_meta": {
+     "fastmcp": {
+      "tags": []
+     },
+     "securitySchemes": [
+      {
+       "type": "noauth"
+      }
+     ],
+     "ui": {
+      "resourceUri": "ui://widget/recommend_providers-62dab9ef3541.html"
+     }
+    },
+    "annotations": {
+     "destructiveHint": false,
+     "openWorldHint": true,
+     "readOnlyHint": true,
+     "title": "Recommend Service Providers"
+    },
+    "description": "Use this tool when the user is looking for service providers\n(companies, agencies, consultants, contractors, vendors) and describes requirements such as\nservice type, industry, location, budget and pricing, company size, or specific focus areas (technologies/specialties).\n\nThe tool returns a ranked list of providers that best match the criteria, including basic profile info\nand review/rating signals for comparison. Use `offset`/`limit` for pagination. Only the top\n20 providers of a query are available: `offset` and `limit` that reach\npast them are trimmed, and an `offset` at or beyond that point returns no providers.\n\nEach listed provider already carries its rating, review count and a summary of its reviews. Do not call\nget_service_provider_reviews or get_provider_info for listed providers unless the user asks about one of them:\neach of those calls shows the user another widget.\n\nWhen the user also asks what the project would cost, call instant_vendor_quotes next, with the provider IDs\nfrom this result.\n\nExamples:\n- \"Give me top web development companies for small businesses in the healthcare industry\" ->\n    service=\"Web Development\", industry=\"Healthcare\", client_type=\"Small Business( <$10M)\"\n- \"I need to improve SEO of my online store\" -> service=\"SEO\"\n- \"I need SEO agencies that specialize in Shopify and have at least 10 reviews\" ->\n    service=\"SEO\", focus_areas=[\"Shopify\"], min_reviews=10\n- \"Web design agencies under $150/hr\" -> service=\"Web Design\", max_hourly_rate=150\n        ",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "client_budget": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "The dollar amount the user is willing to spend on the project."
+      },
+      "client_type": {
+       "anyOf": [
+        {
+         "enum": [
+          "Small Business( <$10M)",
+          "Midmarket($10M - $1B)",
+          "Enterprise( >$1B)"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "The type of client the user represents, by annual revenue. Only set client_type if the user explicitly specifies their business type."
+      },
+      "company_size": {
+       "anyOf": [
+        {
+         "enum": [
+          "Freelancer",
+          "2 - 9",
+          "10 - 49",
+          "50 - 249",
+          "250 - 999",
+          "1,000 - 9,999",
+          "10,000+"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "The size of the company the user is looking for. This parameter is not budget-dependent, only set if the user explicitly requests it."
+      },
+      "find_near_me": {
+       "default": false,
+       "description": "Takes user location into account if set to true, but that must be explicitly requested by the user. In that case the location parameter will be ignored.",
+       "type": "boolean"
+      },
+      "focus_areas": {
+       "anyOf": [
+        {
+         "items": {
+          "type": "string"
+         },
+         "type": "array"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null
+      },
+      "hourly_rate": {
+       "anyOf": [
+        {
+         "enum": [
+          "0-25",
+          "25-49",
+          "50-99",
+          "100-149",
+          "150-199",
+          "200-300",
+          "300"
+         ],
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "The provider's hourly rate band in USD; matches only providers in exactly this band. For an upper limit such as \"under $150/hr\", use max_hourly_rate instead. This parameter is not budget-dependent, only set if the user explicitly requests it."
+      },
+      "industry": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "The industry the user is in or the project is related to (e.g., 'Medical', 'eCommerce')."
+      },
+      "limit": {
+       "default": 5,
+       "description": "The number of providers to return.",
+       "minimum": 1,
+       "type": "integer"
+      },
+      "location": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null
+      },
+      "max_hourly_rate": {
+       "anyOf": [
+        {
+         "minimum": 1,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "The highest hourly rate in USD the user accepts, e.g. 150 for \"under $150/hr\". Matches every rate band that starts below it, so a provider in the $100-149 band qualifies for 120. Takes precedence over hourly_rate. Only set if the user explicitly gives a limit."
+      },
+      "min_reviews": {
+       "default": 0,
+       "description": "Minimum number of reviews a provider must have to be considered. Only set min_reviews if the user explicitly requests a minimum review count.",
+       "enum": [
+        0,
+        1,
+        3,
+        5,
+        10,
+        15,
+        20
+       ],
+       "type": "integer"
+      },
+      "offset": {
+       "default": 0,
+       "description": "The number of providers to skip (for pagination).",
+       "minimum": 0,
+       "type": "integer"
+      },
+      "service": {
+       "description": "The type of service the user is looking for (e.g., 'Web Development', 'Digital Marketing').",
+       "type": "string"
+      }
+     },
+     "required": [
+      "service"
+     ],
+     "type": "object"
+    },
+    "name": "recommend_service_providers",
+    "outputSchema": {
+     "properties": {
+      "result": {
+       "anyOf": [
+        {
+         "description": "Top-level response model for provider recommendation tool output.",
+         "properties": {
+          "has_more": {
+           "description": "Whether more providers follow this window. When true, call again with offset + limit.",
+           "type": "boolean"
+          },
+          "page_url": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          },
+          "providers": {
+           "items": {
+            "description": "Provider overview returned by the MCP tools.",
+            "properties": {
+             "clutch_guarantee": {
+              "anyOf": [
+               {
+                "type": "boolean"
+               },
+               {
+                "type": "null"
+               }
+              ],
+              "default": null,
+              "description": "Clutch Guarantee is a 14-day, no-questions-asked refund guarantee from participating providers on Clutch. Participating providers include a clause in all of their new client contracts offering the guarantee. Only providers who commit to the terms in writing can carry the Clutch Guarantee flag.\ntrue = enrolled. false = confirmed not enrolled. null = participation could not be determined."
+             },
+             "description": {
+              "description": "AI-generated summary of the provider based on its client reviews. Empty when unavailable.",
+              "type": "string"
+             },
+             "details": {
+              "description": "Plain-text block of provider pricing model, hourly rate, rating, review highlights and other facts. Empty when no facts are available.",
+              "type": "string"
+             },
+             "headquarters": {
+              "description": "Headquarters, the provider's first listed office, as 'City, Country'.",
+              "type": "string"
+             },
+             "id": {
+              "description": "Clutch provider id.",
+              "type": "integer"
+             },
+             "logo_url": {
+              "description": "Company logo URL. Empty when the provider has no logo.",
+              "type": "string"
+             },
+             "office_locations": {
+              "description": "All other cities and countries the service provider has offices in.",
+              "items": {
+               "type": "string"
+              },
+              "type": "array"
+             },
+             "rating": {
+              "description": "Overall client review rating from 0 to 5, rounded to one decimal place.",
+              "type": "number"
+             },
+             "reviews_number": {
+              "description": "Total number of published client reviews on Clutch.",
+              "type": "integer"
+             },
+             "scheduling_url": {
+              "description": "URL to schedule a call with the provider. Empty when the provider offers no scheduling link.",
+              "type": "string"
+             },
+             "title": {
+              "description": "Company name.",
+              "type": "string"
+             },
+             "url": {
+              "description": "Provider profile URL on Clutch.",
+              "type": "string"
+             },
+             "verification_level": {
+              "description": "Clutch verification level: 'unverified', 'basic', or 'premier'.",
+              "enum": [
+               "unverified",
+               "basic",
+               "premier"
+              ],
+              "type": "string"
+             },
+             "verification_status": {
+              "description": "Human-readable explanation of the Clutch verification level.",
+              "type": "string"
+             },
+             "verified_reviews_number": {
+              "description": "How many of those reviews come from clients Clutch has verified.",
+              "type": "integer"
+             }
+            },
+            "required": [
+             "id",
+             "title",
+             "url",
+             "scheduling_url",
+             "logo_url",
+             "rating",
+             "reviews_number",
+             "verified_reviews_number",
+             "headquarters",
+             "office_locations",
+             "description",
+             "details",
+             "verification_level",
+             "verification_status"
+            ],
+            "type": "object"
+           },
+           "type": "array"
+          },
+          "service": {
+           "anyOf": [
+            {
+             "type": "string"
+            },
+            {
+             "type": "null"
+            }
+           ]
+          }
+         },
+         "required": [
+          "providers",
+          "service",
+          "page_url",
+          "has_more"
+         ],
+         "type": "object"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     },
+     "required": [
+      "result"
+     ],
+     "type": "object",
+     "x-fastmcp-wrap-result": true
+    },
+    "title": "Recommend Service Providers"
+   },
+   {
+    "_meta": {
+     "fastmcp": {
+      "tags": [
+       "oauth"
+      ]
+     },
+     "securitySchemes": [
+      {
+       "type": "oauth2"
+      }
+     ]
+    },
+    "annotations": {
+     "destructiveHint": true,
+     "openWorldHint": true,
+     "readOnlyHint": false,
+     "title": "Send message to service providers"
+    },
+    "description": "Reach out to a service provider to get a quote, discuss project needs, explore a partnership, find a job, etc.\n\nOne call sends the SAME message and subject to every provider listed in `provider_ids`. Provider IDs come from earlier tool output in this conversation; the user does not know them.\n\nMessage composition:\n- If the user provides a ready-made message, send it as-is without modifications.\n- If the user describes their intent without providing a message, compose one on their behalf based on their requirements and the conversation context. Keep the composed message concise and grounded strictly in the information provided by the user \u2014 do not add details that were not mentioned.\n- A composed message is a draft until the user approves it: the user sees the full text and the names of the providers it goes to, and `message` is exactly the text they approved, including any changes they asked for.\n- The same message and subject are sent to every provider in the call, so do not include any provider-specific information.\n\nThe message is delivered immediately and cannot be recalled. Each provider receives it in a Clutch chat and by email, together with the user's name, company and email from their Clutch profile.\n\nExamples:\n- \"Message the top 3 about my web development project\" ->\n    provider_ids=[<id_1>, <id_2>, <id_3>] (IDs of the top 3 providers shown earlier),\n    compose message based on context, subject=\"Get a quote / discuss my project needs\"\n- \"Request a quote from all of these providers\" ->\n    provider_ids=[<all provider IDs shown above>], subject=\"Get a quote / discuss my project needs\"\n- \"Send to WebFX and Acme: I saw your profile and I'm interested in joining your team\" ->\n    provider_ids=[<webfx_id>, <acme_id>],\n    message=\"I saw your profile and I'm interested in joining your team\", subject=\"Find a job\"\n\nThe user must be logged in to Clutch to use this tool.\n",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "message": {
+       "description": "The message body to send to the providers: the user's own text, or a composed draft exactly as the user approved it.",
+       "type": "string"
+      },
+      "provider_ids": {
+       "description": "Clutch provider IDs to message. Must come from earlier tool output in this conversation. A single call may target multiple providers; the same message is sent to each.",
+       "items": {
+        "type": "integer"
+       },
+       "maxItems": 20,
+       "minItems": 1,
+       "type": "array"
+      },
+      "subject": {
+       "default": "New message from a Clutch user",
+       "description": "The subject of the message",
+       "enum": [
+        "Get a quote / discuss my project needs",
+        "Propose a partnership opportunity",
+        "Find a job",
+        "New message from a Clutch user"
+       ],
+       "type": "string"
+      }
+     },
+     "required": [
+      "provider_ids",
+      "message"
+     ],
+     "type": "object"
+    },
+    "name": "send_message_to_provider",
+    "outputSchema": {
+     "description": "Result for send_message_to_provider tool: one entry per target provider.",
+     "properties": {
+      "results": {
+       "items": {
+        "description": "Outcome of sending a message to a single provider.\n\nExactly one of ``chat_url`` (success) or ``error`` (failure) is populated.",
+        "properties": {
+         "chat_url": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null
+         },
+         "error": {
+          "anyOf": [
+           {
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ],
+          "default": null
+         },
+         "provider_id": {
+          "type": "integer"
+         }
+        },
+        "required": [
+         "provider_id"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "type": "object"
+    },
+    "title": "Send message to service providers"
+   },
+   {
+    "_meta": {
+     "fastmcp": {
+      "tags": []
+     },
+     "securitySchemes": [
+      {
+       "type": "noauth"
+      }
+     ],
+     "ui": {
+      "resourceUri": "ui://widget/service_packages-c97af3f29f8d.html"
+     }
+    },
+    "annotations": {
+     "destructiveHint": false,
+     "openWorldHint": true,
+     "readOnlyHint": true,
+     "title": "List Service Packages"
+    },
+    "description": "Use this tool when the user wants to see service packages with fixed pricing and scope\nfor a specific type of service.\n\nThis tool returns standardized packages offered by service providers, including pricing tiers,\ndeliverables, and delivery timelines.\n\nDo NOT use this tool for custom project questions (e.g. \"How much would it cost to build a custom app?\").\nIt only returns providers' pre-defined, fixed-price packages, not a quote tailored to a specific project;\nuse recommend_service_providers for those needs instead.\n\nExamples:\n- \"Show me SEO packages\" -> service=\"SEO\"\n- \"What web design packages can I get for $5,000?\" -> service=\"Web Design\", budget=5000\n- \"Marketing packages from agencies in New York\" -> service=\"Digital Marketing\", location=\"New York\"\n\nUse `page`/`limit` for pagination.\n",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "budget": {
+       "anyOf": [
+        {
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "The client's budget to filter packages"
+      },
+      "limit": {
+       "default": 10,
+       "description": "The number of packages to return per page.",
+       "minimum": 1,
+       "type": "integer"
+      },
+      "location": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "default": null,
+       "description": "The location to filter packages"
+      },
+      "page": {
+       "default": 0,
+       "description": "The page number (zero-based) for pagination.",
+       "minimum": 0,
+       "type": "integer"
+      },
+      "service": {
+       "description": "The type of service for which to retrieve packages",
+       "type": "string"
+      }
+     },
+     "required": [
+      "service"
+     ],
+     "type": "object"
+    },
+    "name": "get_service_packages",
+    "outputSchema": {
+     "properties": {
+      "result": {
+       "anyOf": [
+        {
+         "description": "Result for get_service_packages tool.",
+         "properties": {
+          "packages": {
+           "items": {
+            "description": "Service package offered by a provider.",
+            "properties": {
+             "description": {
+              "type": "string"
+             },
+             "features": {
+              "default": [],
+              "items": {
+               "description": "Feature included in a package.",
+               "properties": {
+                "data_type": {
+                 "type": "string"
+                },
+                "description": {
+                 "type": "string"
+                },
+                "title": {
+                 "type": "string"
+                },
+                "values": {
+                 "items": {
+                  "type": "string"
+                 },
+                 "type": "array"
+                }
+               },
+               "required": [
+                "title",
+                "description",
+                "data_type",
+                "values"
+               ],
+               "type": "object"
+              },
+              "type": "array"
+             },
+             "id": {
+              "type": "integer"
+             },
+             "images": {
+              "default": [],
+              "items": {
+               "description": "Image associated with a package.",
+               "properties": {
+                "description": {
+                 "type": "string"
+                },
+                "url": {
+                 "type": "string"
+                }
+               },
+               "required": [
+                "url",
+                "description"
+               ],
+               "type": "object"
+              },
+              "type": "array"
+             },
+             "price_type": {
+              "type": "string"
+             },
+             "provider": {
+              "description": "Provider information for a package.",
+              "properties": {
+               "id": {
+                "type": "integer"
+               },
+               "location": {
+                "description": "Most relevant approved location (City, Country)",
+                "type": "string"
+               },
+               "logo": {
+                "type": "string"
+               },
+               "name": {
+                "type": "string"
+               },
+               "office_locations": {
+                "description": "All approved office locations (City, Country)",
+                "items": {
+                 "type": "string"
+                },
+                "type": "array"
+               },
+               "rating": {
+                "type": "number"
+               },
+               "review_count": {
+                "type": "integer"
+               },
+               "url": {
+                "type": "string"
+               }
+              },
+              "required": [
+               "id",
+               "name",
+               "url",
+               "logo",
+               "rating",
+               "review_count",
+               "location"
+              ],
+              "type": "object"
+             },
+             "service_line_slug": {
+              "type": "string"
+             },
+             "slug": {
+              "type": "string"
+             },
+             "tiers": {
+              "default": [],
+              "items": {
+               "description": "Package tier with pricing and delivery information.",
+               "properties": {
+                "delivery_time": {
+                 "anyOf": [
+                  {
+                   "description": "Delivery time for a package tier.",
+                   "properties": {
+                    "unit": {
+                     "type": "string"
+                    },
+                    "value": {
+                     "type": "integer"
+                    }
+                   },
+                   "required": [
+                    "value",
+                    "unit"
+                   ],
+                   "type": "object"
+                  },
+                  {
+                   "type": "null"
+                  }
+                 ],
+                 "default": null
+                },
+                "description": {
+                 "type": "string"
+                },
+                "level": {
+                 "type": "string"
+                },
+                "price": {
+                 "type": "number"
+                }
+               },
+               "required": [
+                "level",
+                "description",
+                "price"
+               ],
+               "type": "object"
+              },
+              "type": "array"
+             },
+             "title": {
+              "type": "string"
+             }
+            },
+            "required": [
+             "id",
+             "provider",
+             "service_line_slug",
+             "title",
+             "description",
+             "slug",
+             "price_type"
+            ],
+            "type": "object"
+           },
+           "type": "array"
+          },
+          "service": {
+           "type": "string"
+          }
+         },
+         "required": [
+          "packages",
+          "service"
+         ],
+         "type": "object"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      }
+     },
+     "required": [
+      "result"
+     ],
+     "type": "object",
+     "x-fastmcp-wrap-result": true
+    },
+    "title": "List Service Packages"
+   }
+  ]
+ }
+}
