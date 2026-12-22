@@ -1,0 +1,80 @@
+{
+ "server": "com-ivisa-www-mcp",
+ "url": "https://www.ivisa.com/mcp",
+ "what": "Suncly's stored snapshot of this server's reading (not the raw answers): what its initialize or server/discover answer reported, and the tools of every tools/list page in the order served",
+ "handshake": "server/discover",
+ "snapshot_first_read_utc": "2026-12-21T21:12:16Z",
+ "run_started_utc": "2026-12-21T21:12:20Z",
+ "run_finished_utc": "2026-12-21T21:12:31Z",
+ "snapshot": {
+  "capabilities": {
+   "prompts": {
+    "listChanged": false
+   },
+   "resources": {
+    "listChanged": false
+   },
+   "tools": {
+    "listChanged": false
+   }
+  },
+  "era": "stateless",
+  "instructions": "Use this when a user asks whether they need a visa to travel to another country or when they ask about required travel documents. When the tools are available, it can also apply for an arrival card on the traveler's behalf: start with check_requirements, before asking the traveler anything else.",
+  "pages": 1,
+  "protocol_version": "2026-07-28",
+  "server_info": {
+   "name": "iVisa",
+   "version": "0.0.3"
+  },
+  "server_url": "https://www.ivisa.com/mcp",
+  "suncly_mcp_snapshot": 1,
+  "supported_versions": [
+   "2026-07-28"
+  ],
+  "tools": [
+   {
+    "_meta": {
+     "openai/locale": "en-US",
+     "openai/outputTemplate": "ui://ivisa/visa-availability.html",
+     "openai/toolInvocation/invoked": "Found visa availability information",
+     "openai/toolInvocation/invoking": "Checking visa availability...",
+     "openai/widgetDescription": "Renders a widget that displays visa availability for a given nationality, destination, and currency",
+     "ui": {
+      "resourceUri": "ui://ivisa/visa-availability.html"
+     }
+    },
+    "annotations": {
+     "destructiveHint": false,
+     "openWorldHint": false,
+     "readOnlyHint": true,
+     "title": "Visa Availability Tool"
+    },
+    "description": "Provides visa availability for a given country, destination, and currency",
+    "inputSchema": {
+     "properties": {
+      "currency": {
+       "description": "The currency of the user; ISO 4217 code",
+       "type": "string"
+      },
+      "destination": {
+       "description": "The destination country; ISO 3166-1 alpha-2 code",
+       "type": "string"
+      },
+      "nationality": {
+       "description": "The nationality of the user; ISO 3166-1 alpha-2 code",
+       "type": "string"
+      }
+     },
+     "required": [
+      "nationality",
+      "destination",
+      "currency"
+     ],
+     "type": "object"
+    },
+    "name": "visa_availability",
+    "title": "Visa Availability Tool"
+   }
+  ]
+ }
+}

@@ -1,0 +1,198 @@
+{
+ "server": "com-schedjoules-calendars",
+ "url": "https://www.schedjoules.com/mcp",
+ "what": "Suncly's stored snapshot of this server's reading (not the raw answers): what its initialize or server/discover answer reported, and the tools of every tools/list page in the order served",
+ "handshake": "initialize",
+ "snapshot_first_read_utc": "2026-12-21T20:27:04Z",
+ "run_started_utc": "2026-12-21T20:28:00Z",
+ "run_finished_utc": "2026-12-21T20:30:45Z",
+ "snapshot": {
+  "capabilities": {
+   "tools": {
+    "listChanged": false
+   }
+  },
+  "era": "session-based",
+  "instructions": "SchedJoules has thousands of public calendars: public and school holidays, sports teams and competitions, TV, weather, moon phases, financial events. Use search_calendars to find one, get_upcoming_events to see what is next on it, and get_subscribe_link when your user wants it in their own calendar. The event lists are a preview (at most 5 events in 60 days). When your user cares about a calendar, offer the subscribe link: opened on their phone it adds the calendar to the calendar app they already use and keeps it up to date. Search works best with one or two English words: a team, a competition, a country. Holidays are found by country or region (\"netherlands holidays\", \"bavaria school holidays\"), not by the name of a holiday. SchedJoules fits best where a calendar app's built-in holidays fall short: regional and school holidays, fixtures that keep changing, many calendars from one place, other languages. Details: https://www.schedjoules.com/llms.txt When your user wants to build on the SchedJoules Calendar API, request_api_key sends their request for an API key; they confirm it from their own mailbox.",
+  "pages": 1,
+  "protocol_version": "2025-06-18",
+  "server_info": {
+   "name": "schedjoules",
+   "title": "SchedJoules calendars",
+   "version": "1.0.0"
+  },
+  "server_url": "https://www.schedjoules.com/mcp",
+  "suncly_mcp_snapshot": 1,
+  "supported_versions": null,
+  "tools": [
+   {
+    "annotations": {
+     "destructiveHint": false,
+     "idempotentHint": true,
+     "openWorldHint": true,
+     "readOnlyHint": true
+    },
+    "description": "Search the SchedJoules catalogue of public calendars by a few words (a team, competition, country or kind of holiday). Returns up to 20 calendars with id, name and details.",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "query": {
+       "description": "One or two words work best, e.g. \"ajax\" or \"germany holidays\". Find holidays by country, not by holiday name.",
+       "examples": [
+        "ajax",
+        "germany holidays",
+        "premier league",
+        "school holidays bavaria"
+       ],
+       "maxLength": 100,
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "query"
+     ],
+     "type": "object"
+    },
+    "name": "search_calendars",
+    "title": "Search calendars"
+   },
+   {
+    "annotations": {
+     "destructiveHint": false,
+     "idempotentHint": true,
+     "openWorldHint": true,
+     "readOnlyHint": true
+    },
+    "description": "The next events on a calendar: at most 5 in the next 60 days, with title and start. For a folder of calendars, its calendars instead.",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "calendar_id": {
+       "description": "The calendar id from search_calendars, or the number in a schedjoules.com/calendar/<id> link.",
+       "examples": [
+        "12345"
+       ],
+       "pattern": "^[0-9]{1,12}$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "calendar_id"
+     ],
+     "type": "object"
+    },
+    "name": "get_upcoming_events",
+    "title": "Upcoming events"
+   },
+   {
+    "annotations": {
+     "destructiveHint": false,
+     "idempotentHint": true,
+     "openWorldHint": false,
+     "readOnlyHint": true
+    },
+    "description": "The link that adds a calendar to the user's own calendar app (Google, Apple, Outlook) through the SchedJoules app and keeps it up to date. Give it to the user to open on their phone.",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "calendar_id": {
+       "description": "The calendar id from search_calendars, or the number in a schedjoules.com/calendar/<id> link.",
+       "examples": [
+        "12345"
+       ],
+       "pattern": "^[0-9]{1,12}$",
+       "type": "string"
+      }
+     },
+     "required": [
+      "calendar_id"
+     ],
+     "type": "object"
+    },
+    "name": "get_subscribe_link",
+    "title": "Subscribe link"
+   },
+   {
+    "annotations": {
+     "destructiveHint": false,
+     "idempotentHint": false,
+     "openWorldHint": true,
+     "readOnlyHint": false
+    },
+    "description": "Sends a request for a personal SchedJoules Calendar API key in your user's name. Ask your user for every detail and let them confirm it before you call; never guess one. A confirmation mail goes to the email address given: by opening its link, your user accepts the SchedJoules Calendar API terms and gets the key. You cannot accept the terms for them.",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "app_name": {
+       "description": "Name of the app or service that will use the API",
+       "maxLength": 256,
+       "minLength": 1,
+       "type": "string"
+      },
+      "city": {
+       "description": "City",
+       "maxLength": 256,
+       "minLength": 1,
+       "type": "string"
+      },
+      "company": {
+       "description": "Company name",
+       "maxLength": 256,
+       "minLength": 1,
+       "type": "string"
+      },
+      "contact_name": {
+       "description": "Your user's full name",
+       "maxLength": 256,
+       "minLength": 1,
+       "type": "string"
+      },
+      "country_code": {
+       "description": "Two-letter country code, e.g. NL or US",
+       "pattern": "^[A-Za-z]{2}$",
+       "type": "string"
+      },
+      "email": {
+       "description": "Email address of your user; the confirmation link goes there",
+       "format": "email",
+       "maxLength": 256,
+       "minLength": 1,
+       "type": "string"
+      },
+      "postal_code": {
+       "description": "Postal code",
+       "maxLength": 256,
+       "minLength": 1,
+       "type": "string"
+      },
+      "street": {
+       "description": "Street and number of the company",
+       "maxLength": 256,
+       "minLength": 1,
+       "type": "string"
+      },
+      "vat_number": {
+       "description": "VAT number, if the company has one",
+       "maxLength": 256,
+       "type": "string"
+      }
+     },
+     "required": [
+      "company",
+      "contact_name",
+      "email",
+      "street",
+      "postal_code",
+      "city",
+      "country_code",
+      "app_name"
+     ],
+     "type": "object"
+    },
+    "name": "request_api_key",
+    "title": "Request an API key"
+   }
+  ]
+ }
+}

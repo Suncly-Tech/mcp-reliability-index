@@ -1,0 +1,169 @@
+{
+ "server": "com-opensubtitles-guessit-js",
+ "url": "https://guessit.opensubtitles.com/mcp",
+ "what": "Suncly's stored snapshot of this server's reading (not the raw answers): what its initialize or server/discover answer reported, and the tools of every tools/list page in the order served",
+ "handshake": "server/discover",
+ "snapshot_first_read_utc": "2026-12-21T20:48:16Z",
+ "run_started_utc": "2026-12-21T20:48:23Z",
+ "run_finished_utc": "2026-12-21T20:48:48Z",
+ "snapshot": {
+  "capabilities": {
+   "tools": {}
+  },
+  "era": "stateless",
+  "instructions": "guessit-js extracts metadata (title, year, season, episode, resolution, codecs, languages, release group, ...) from movie and TV filenames. Use guessit for one name, guessit_batch for many. Output matches Python guessit; pass options.output=\"codes\" for ISO language codes with regions.",
+  "pages": 1,
+  "protocol_version": "2026-07-28",
+  "server_info": {
+   "description": "Parse movie and TV filenames: title, year, season, episode, codecs, languages, release group.",
+   "name": "guessit-js",
+   "title": "guessit-js",
+   "version": "5.5.1",
+   "websiteUrl": "https://opensubtitles.github.io/guessit-js/"
+  },
+  "server_url": "https://guessit.opensubtitles.com/mcp",
+  "suncly_mcp_snapshot": 1,
+  "supported_versions": [
+   "2026-07-28",
+   "2025-11-25",
+   "2025-06-18",
+   "2025-03-26",
+   "2024-11-05"
+  ],
+  "tools": [
+   {
+    "annotations": {
+     "idempotentHint": true,
+     "openWorldHint": false,
+     "readOnlyHint": true,
+     "title": "Parse a media filename"
+    },
+    "description": "Extract metadata from one movie or TV episode filename or release name: title, year, season, episode, episode_title, screen_size, source, video_codec, audio_codec, language, subtitle_language, release_group, streaming_service, container, type (movie or episode) and more (56 properties). Output matches Python guessit's JSON. Pass just the file name or a full path; directory names help (e.g. \"Show/Season 2/episode.mkv\").",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "filename": {
+       "description": "Filename, path or release name, e.g. \"The.Matrix.1999.1080p.BluRay.x264-GRP.mkv\"",
+       "type": "string"
+      },
+      "options": {
+       "additionalProperties": true,
+       "description": "Optional guessit options, as in the library and Python guessit: type (\"movie\" | \"episode\"), output (\"python\" default: language/country as names like \"French\"; \"codes\": {\"alpha3\": \"fra\"} objects that keep regions such as pt-BR), expected_title, allowed_languages, allowed_countries, name_only, date_day_first, date_year_first, excludes, includes, year_season (true: always copy the year into a missing season like Python guessit, \"Show 2019 E01\" \u2192 season 2019; false: never; default: only for sports series such as \"Formula.1.2026.E13\").",
+       "type": "object"
+      }
+     },
+     "required": [
+      "filename"
+     ],
+     "type": "object"
+    },
+    "name": "guessit",
+    "outputSchema": {
+     "additionalProperties": true,
+     "description": "Python guessit JSON: only the properties found; several values become an array. guessit_properties lists every property. Full schema: https://github.com/opensubtitles/guessit-js/blob/main/docs/output-schema.json",
+     "properties": {
+      "episode": {},
+      "season": {},
+      "title": {},
+      "type": {
+       "enum": [
+        "movie",
+        "episode"
+       ],
+       "type": "string"
+      },
+      "year": {}
+     },
+     "type": "object"
+    },
+    "title": "Parse a media filename"
+   },
+   {
+    "annotations": {
+     "idempotentHint": true,
+     "openWorldHint": false,
+     "readOnlyHint": true,
+     "title": "Parse many media filenames"
+    },
+    "description": "Parse up to 100 filenames in one call with the same options. Returns one entry per name, in order: {input_string, result} or {input_string, error}. Faster than calling guessit repeatedly.",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "filenames": {
+       "items": {
+        "type": "string"
+       },
+       "maxItems": 100,
+       "minItems": 1,
+       "type": "array"
+      },
+      "options": {
+       "additionalProperties": true,
+       "description": "Optional guessit options, as in the library and Python guessit: type (\"movie\" | \"episode\"), output (\"python\" default: language/country as names like \"French\"; \"codes\": {\"alpha3\": \"fra\"} objects that keep regions such as pt-BR), expected_title, allowed_languages, allowed_countries, name_only, date_day_first, date_year_first, excludes, includes, year_season (true: always copy the year into a missing season like Python guessit, \"Show 2019 E01\" \u2192 season 2019; false: never; default: only for sports series such as \"Formula.1.2026.E13\").",
+       "type": "object"
+      }
+     },
+     "required": [
+      "filenames"
+     ],
+     "type": "object"
+    },
+    "name": "guessit_batch",
+    "outputSchema": {
+     "properties": {
+      "results": {
+       "description": "One entry per input name, in order",
+       "items": {
+        "properties": {
+         "error": {
+          "type": "string"
+         },
+         "input_string": {
+          "type": "string"
+         },
+         "result": {
+          "additionalProperties": true,
+          "type": "object"
+         }
+        },
+        "required": [
+         "input_string"
+        ],
+        "type": "object"
+       },
+       "type": "array"
+      }
+     },
+     "required": [
+      "results"
+     ],
+     "type": "object"
+    },
+    "title": "Parse many media filenames"
+   },
+   {
+    "annotations": {
+     "idempotentHint": true,
+     "openWorldHint": false,
+     "readOnlyHint": true,
+     "title": "List guessit properties"
+    },
+    "description": "List every property guessit can return with its possible values (enum values such as source: [\"Blu-ray\", \"Web\", ...]; [null] for free-form ones such as title).",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {},
+     "type": "object"
+    },
+    "name": "guessit_properties",
+    "outputSchema": {
+     "additionalProperties": {
+      "type": "array"
+     },
+     "description": "Property name -> possible values",
+     "type": "object"
+    },
+    "title": "List guessit properties"
+   }
+  ]
+ }
+}

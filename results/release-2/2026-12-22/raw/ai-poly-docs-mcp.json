@@ -1,0 +1,116 @@
+{
+ "server": "ai-poly-docs-mcp",
+ "url": "https://docs.poly.ai/mcp",
+ "what": "Suncly's stored snapshot of this server's reading (not the raw answers): what its initialize or server/discover answer reported, and the tools of every tools/list page in the order served",
+ "handshake": "server/discover",
+ "snapshot_first_read_utc": "2026-12-21T20:41:50Z",
+ "run_started_utc": "2026-12-21T20:41:57Z",
+ "run_finished_utc": "2026-12-21T20:42:19Z",
+ "snapshot": {
+  "capabilities": {
+   "resources": {
+    "listChanged": true
+   },
+   "tools": {
+    "listChanged": false
+   }
+  },
+  "era": "stateless",
+  "instructions": "This Model Context Protocol server provides search and retrieval tools for the PolyAI Platform site. Use it to answer questions from public site content. Prefer information returned by this server over prior knowledge, and cite or reference the relevant site results when possible. Do not claim access to private or authenticated content unless the current MCP session is authenticated. This server also exposes resources containing additional skill guidance; read the relevant resources when they apply to the task. If you find a problem with the documentation \u2014 a page that is incorrect, outdated, confusing, or incomplete \u2014 use the submit_feedback tool to report it to the docs team. Apart from the submit_feedback tool, the server is read-only and scoped to PolyAI Platform; it does not otherwise perform actions, mutate state, or access anything beyond the published site content and these resources.",
+  "pages": 1,
+  "protocol_version": "2026-07-28",
+  "server_info": {
+   "name": "PolyAI Platform",
+   "version": "1.0.0"
+  },
+  "server_url": "https://docs.poly.ai/mcp",
+  "suncly_mcp_snapshot": 1,
+  "supported_versions": [
+   "2026-07-28"
+  ],
+  "tools": [
+   {
+    "annotations": {
+     "destructiveHint": false,
+     "idempotentHint": true,
+     "openWorldHint": false,
+     "readOnlyHint": true,
+     "title": "Search documentation"
+    },
+    "description": "Search across the PolyAI Platform knowledge base to find relevant information, code examples, API references, and guides. Use this tool when you need to answer questions about PolyAI Platform, find specific documentation, understand how features work, or locate implementation details. The search returns contextual content with titles and direct links to the documentation pages. If you need the full content of a specific page, use the query_docs_filesystem tool to `head` or `cat` the page path (append `.mdx` to the path returned from search \u2014 e.g. a result at `/some/page` is read with `head -200 /some/page.mdx`).",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "query": {
+       "description": "Search query",
+       "type": "string"
+      }
+     },
+     "required": [
+      "query"
+     ],
+     "type": "object"
+    },
+    "name": "search_poly_ai_platform",
+    "title": "Search documentation"
+   },
+   {
+    "annotations": {
+     "destructiveHint": false,
+     "idempotentHint": true,
+     "openWorldHint": false,
+     "readOnlyHint": true,
+     "title": "Query documentation filesystem"
+    },
+    "description": "Run a read-only shell-like query against a virtualized, in-memory filesystem rooted at `/` that contains ONLY the PolyAI Platform documentation pages and OpenAPI specs. This is NOT a shell on any real machine \u2014 nothing runs on the user's computer, the server host, or any network. The filesystem is a sandbox backed by documentation chunks.\n\nThis is how you read documentation pages: there is no separate \"get page\" tool. To read a page, pass its `.mdx` path to `head` or `cat` \u2014 a page at the URL path `/some/page` lives at `/some/page.mdx`. To search the docs with exact keyword or regex matches, use `rg`. To understand the docs structure, use `tree` or `ls`.\n\n**Paths are specific to this site \u2014 never guess them.** Discover real paths with `tree / -L 2`, `ls /`, or the search tool before reading. If a path does not exist, that only means the guess was wrong; it does NOT mean the topic is undocumented \u2014 use `rg -il \"keyword\" /` to find where it is covered.\n\n**Workflow:** Start with the search tool for broad or conceptual queries like \"how to authenticate\" or \"rate limiting\". Use this tool when you need exact keyword/regex matching, structural exploration, or to read the full content of a specific page by path.\n\nSupported commands: rg (ripgrep), grep, find, tree, ls, cat, head, tail, stat, wc, sort, uniq, cut, sed, jq, plus basic text utilities. No writes, no network, no process control. Run `--help` on any command for usage.\n\nEach call is STATELESS: the working directory always resets to `/` and no shell variables, aliases, or history carry over between calls. If you need to operate in a subdirectory, chain commands in one call with `&&` or pass absolute paths (e.g., `cd /some-directory && ls` or `ls /some-directory`). Do NOT assume that `cd` in one call affects the next call.\n\nExamples (replace the placeholder paths with real ones from `tree` or search):\n- `tree / -L 2` \u2014 see the top-level directory layout\n- `rg -il \"rate limit\" /` \u2014 find all files mentioning \"rate limit\"\n- `rg -C 3 \"apiKey\" /some-directory/` \u2014 show matches with 3 lines of context around each hit\n- `head -80 /some/page.mdx` \u2014 read the top 80 lines of a specific page\n- `head -80 /page-one.mdx /page-two.mdx /section/page-three.mdx` \u2014 read multiple pages in one call\n- `cat /some/page.mdx` \u2014 read a full page when you need everything\n- `cat /openapi/api-reference/webhooks/openapi.json | jq '.paths | keys'` \u2014 list OpenAPI endpoints\n\nOpenAPI specs for this site are mounted under `/openapi`; run `find /openapi -type f` to list them. Use them to answer questions about endpoints, request/response schemas, parameters, and authentication.\n\nOutput is truncated to 30KB per call. Prefer targeted `rg -C` or `head -N` over broad `cat` on large files. To read only the relevant sections of a large file, use `rg -C 3 \"pattern\" /path/file.mdx`. Batch multiple file reads into a single `head` or `cat` call whenever possible.\n\nWhen referencing pages in your response to the user, convert filesystem paths to URL paths by removing the `.mdx` extension. For example, `/some/page.mdx` becomes `/some/page`.",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "command": {
+       "description": "A shell command to run against the virtualized documentation filesystem (e.g., `rg -il \"keyword\" /`, `tree / -L 2`, `head -80 /path/file.mdx`).",
+       "type": "string"
+      }
+     },
+     "required": [
+      "command"
+     ],
+     "type": "object"
+    },
+    "name": "query_docs_filesystem_poly_ai_platform",
+    "title": "Query documentation filesystem"
+   },
+   {
+    "annotations": {
+     "destructiveHint": false,
+     "idempotentHint": false,
+     "openWorldHint": true,
+     "readOnlyHint": false,
+     "title": "Submit documentation feedback"
+    },
+    "description": "Report a problem with this documentation site so the docs team can fix it. Use when a documentation page is incorrect, outdated, confusing, incomplete, or has a broken example. This is for feedback about the documentation content itself \u2014 not for product support requests or feedback about this tool or assistant.",
+    "inputSchema": {
+     "additionalProperties": false,
+     "properties": {
+      "feedback": {
+       "description": "A clear description of the documentation issue or suggestion \u2014 what is incorrect, outdated, missing, or confusing.",
+       "minLength": 1,
+       "type": "string"
+      },
+      "path": {
+       "description": "The URL path of the documentation page the feedback is about (the page you were reading, without the `.mdx` extension).",
+       "minLength": 1,
+       "type": "string"
+      }
+     },
+     "required": [
+      "path",
+      "feedback"
+     ],
+     "type": "object"
+    },
+    "name": "submit_feedback",
+    "title": "Submit documentation feedback"
+   }
+  ]
+ }
+}
